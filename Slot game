@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Slot Game</title>
+  <style>
+    body { background:#111; color:#fff; font-family:Arial; text-align:center; }
+    .slot { font-size:60px; margin:20px; }
+    button { padding:10px 25px; font-size:18px; border:none; background:#f90; color:#000; border-radius:5px; }
+    #balance { font-size:22px; margin:10px; }
+  </style>
+</head>
+<body>
+  <h1>🎰 Advanced Slot Machine</h1>
+  <h3 id="balance">Balance: ₹100</h3>
+  <div class="slot" id="slots">🍒 🍋 🍊</div>
+  <button onclick="play()">SPIN</button>
+  <h2 id="result"></h2>
+
+<script>
+async function play(){
+    let res = await fetch("http://localhost:3000/spin");
+    let data = await res.json();
+
+    document.getElementById("slots").textContent = data.symbols.join(" ");
+    document.getElementById("result").textContent = data.win ? "🎉 You Win ₹"+data.amount : "😢 You Lost!";
+    document.getElementById("balance").textContent = "Balance: ₹"+data.balance;
+}
+</script>
+</body>
+</html>
